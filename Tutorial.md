@@ -127,6 +127,12 @@ from health_ping import HealthPing
 HealthPing(url="https://YOUR_MONITORING_URL.com", schedule="0 * * * *").start()
 ```
 
+**Pinging Every Hour With Retries**
+```
+from health_ping import HealthPing
+HealthPing(url="https://YOUR_MONITORING_URL.com", schedule="0 * * * *", retries=[60, 300, 900]).start()
+```
+
 **Pinging Everyday 12 midnight (UTC+8)**
 ```
 from health_ping import HealthPing
