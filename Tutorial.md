@@ -38,7 +38,7 @@ Below is a table of the parameters you can pass into `HealthPing` instance. The 
 | Parameter  | Type             | Default Value   | Description                                        |
 |------------|------------------|-----------------|----------------------------------------------------|
 | url        | str              | -               | The URL to send the ping request to.               |
-| method     | str              | 'GET'           | The HTTP method to use for the ping request.       |
+| method     | str              | "GET"           | The HTTP method to use for the ping request.       |
 | headers    | dict             | {}              | Headers to include in the ping request.            |
 | body       | dict             | {}              | The body of the ping request.                      |
 | timezone   | str              | System Timezone | Timezone to use for scheduling (e.g. 'UTC+8:00').  |
