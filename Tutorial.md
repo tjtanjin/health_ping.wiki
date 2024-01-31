@@ -27,9 +27,9 @@ However, **the above line alone does nothing**. To fire a ping request, you can 
 ```
 HealthPing(url="https://YOUR_MONITORING_URL.com").fire()
 ```
-Note that if you use `start()` in the above example, it will **not work**. This is because unlike `fire()`, the `start()` method initializes a scheduler to ping your `url` at intervals. Since there is no `schedule` defined in the `HealthPing` instance above, the `start()` method will fail to work. A fully working example (that pings every 1 hour) with `start()` would hence look as such:
+Note that if you use `start()` in the above example, it will default to an hourly schedule. This is because unlike `fire()`, the `start()` method initializes a scheduler to ping your `url` at intervals. Since there is no `schedule` defined in the `HealthPing` instance above, the `start()` method will use the default schedule which is hourly. That said, a working example that pings every day at midnight UTC+8:00 would then look as such:
 ```
-HealthPing(url="https://hc-ping.com/<id>", schedule="1 * * * *").start()
+HealthPing(url="https://hc-ping.com/<id>", timezone="UTC+8:00", schedule="0 0 * * *").start()
 ```
 There are more parameters that can be tuned as you will see in the following section.
 
@@ -42,7 +42,7 @@ Below is a table of the parameters you can pass into `HealthPing` instance. The 
 | headers    | dict             | {}              | Headers to include in the ping request.            |
 | body       | dict             | {}              | The body of the ping request.                      |
 | timezone   | str              | System Timezone | Timezone to use for scheduling (e.g. 'UTC+8:00').  |
-| schedule   | str or None      | None            | Cron schedule for ping requests.                   |
+| schedule   | str or None      | "0 * * * *"     | Cron schedule for ping requests.                   |
 | retries    | list[int]        | []              | List of seconds to wait before retrying.           |
 | pre_fire   | function or None | None            | Function to execute before firing the ping.       |
 | post_fire  | function or None | None            | Function to execute after firing the ping.         |
