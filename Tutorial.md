@@ -92,11 +92,12 @@ The `post_fire` parameter specifies a function to run right after a ping to your
 
 The `log_file` parameter specifies a path to log ping executions. By default, nothing is logged but you may find this parameter useful if you wish to keep a track of scheduled pings.
 
-### Debug
+**Debug**
 
 The `debug` parameter is useful for testing and prints output to the console for debugging purposes.
 
 ***Result**
+
 Unlike all other parameters above, the `result` is an attribute that cannot be passed into the `HealthPing` instance during instantiation. Instead, it is set automatically after every ping to your monitoring endpoint. It is of type `PingResult` and contains 2 attributes:
 - success: `True` if ping was successful, `False` otherwise
 - data: Request `response` if successful, `Exception` otherwise
