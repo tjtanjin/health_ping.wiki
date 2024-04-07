@@ -88,7 +88,7 @@ The `pre-fire` parameter specifies a function to run right before a ping to your
 
 The `post_fire` parameter specifies a function to run right after a ping to your monitoring endpoint is fired. An example use case would be checking the `result` of the ping to determine further actions.
 
-**Log-file**
+**Log_file**
 
 The `log_file` parameter specifies a path to log ping executions. By default, nothing is logged but you may find this parameter useful if you wish to keep a track of scheduled pings.
 
